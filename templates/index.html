@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Escalation Tracker</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Incident Escalation Tracker</h1>
+
+        <!-- Create Incident Form -->
+        <section class="form-section">
+            <h2>Create New Incident</h2>
+            <form id="incidentForm">
+                <div class="form-group">
+                    <label for="number">Incident Number (e.g., INC0001):</label>
+                    <input type="text" id="number" required placeholder="INC0001">
+                </div>
+                <div class="form-group">
+                    <label for="short_description">Short Description:</label>
+                    <input type="text" id="short_description" required placeholder="Issue with login...">
+                </div>
+                <div class="form-group">
+                    <label for="priority">Priority:</label>
+                    <select id="priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Create Incident</button>
+            </form>
+        </section>
+
+        <!-- Incident List Table -->
+        <section class="list-section">
+            <h2>All Incidents</h2>
+            <div class="table-container">
+                <table id="incidentTable">
+                    <thead>
+                        <tr>
+                            <th>Number</th>
+                            <th>Description</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Escalation Level</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="incidentList">
+                        <!-- Table content will be populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Update Status Modal (Simple) -->
+    <div id="updateModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3>Update Incident Status</h3>
+            <select id="statusSelect">
+                <option value="New">New</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
+            </select>
+            <button id="saveStatusBtn" class="btn-primary">Save</button>
+            <button onclick="closeModal()" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
